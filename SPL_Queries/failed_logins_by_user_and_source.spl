@@ -1,0 +1,6 @@
+index=main sourcetype="WinEventLog:Security" EventCode=4625
+| eval TargetUser=coalesce(Target_Account_Name, TargetUserName, user, "unknown")
+| eval SourceIP=coalesce(Source_Network_Address, IpAddress, src, "unknown")
+| stats count AS Failed_Attempts min(_time) AS First_Seen max(_time) AS Last_Seen values(Sub_Status) AS Sub_Statuses by TargetUser SourceIP
+| convert ctime(First_Seen) ctime(Last_Seen)
+| sort - Failed_Attempts
