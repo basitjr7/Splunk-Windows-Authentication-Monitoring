@@ -23,14 +23,18 @@ A Windows Security Event Log monitoring home lab built with Splunk Enterprise. T
 ## Repository layout
 - `SPL_Queries/` — reusable SPL searches for authentication monitoring, repeated-failure detection, and an illustrative password-spray analytic.
 - `Incident_Report/` — a concise investigation report based on the observed lab event.
-- `Dashboard/` — dashboard design and recommended panels.
+- `Dashboard/` — dashboard design notes and a static PDF export of the authentication monitoring dashboard.
 - `Analyst_Runbook/` — a first-line authentication alert triage workflow.
 - `Detection_Engineering/` — detection logic, threshold rationale, and tuning guidance.
 - `Testing/` — a reproducible validation and portfolio-evidence checklist.
-- `Screenshots/` — original Splunk evidence screenshots, organized by filename.
+- `Screenshots/` — selected original Splunk evidence screenshots.
+
+## Dashboard evidence
+[View the Windows Authentication Security Monitoring dashboard PDF](Dashboard/Windows_Authentication_Security_Monitoring.pdf).
+
+This is a static export/snapshot of the dashboard, not a live interactive Splunk dashboard. It shows the panels and results captured in the personal lab at the time of export. One panel returned no search results in that captured view; dashboard panels and SPL should be validated against the current time range and data before operational use.
 
 ## Screenshot evidence
-
 The `Screenshots/` folder contains uploaded evidence from the lab, including the authentication event timeline, target/subject account field investigation, event-code counts, and saved alert configuration. These images document selected stages of the exercise; they do not imply that every recommended dashboard or detection has been fully implemented or production-validated.
 
 ## Key investigation finding
