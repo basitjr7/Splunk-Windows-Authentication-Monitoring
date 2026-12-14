@@ -1,0 +1,6 @@
+index=main sourcetype="WinEventLog:Security" (EventCode=4624 OR EventCode=4625)
+| eval TargetUser=coalesce(Target_Account_Name, TargetUserName, user, "unknown")
+| eval SourceIP=coalesce(Source_Network_Address, IpAddress, src, "unknown")
+| eval Login_Status=case(EventCode=4624,"Success",EventCode=4625,"Failure")
+| table _time host Login_Status EventCode TargetUser SourceIP Logon_Type Status Sub_Status
+| sort _time
