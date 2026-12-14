@@ -1,0 +1,12 @@
+# Local exports and temporary files
+*.csv
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Splunk local configuration / secrets
+local/
+*.conf.local
+*.secret
+.env
