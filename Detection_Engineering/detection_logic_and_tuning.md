@@ -33,8 +33,11 @@ Five failures in five minutes is an illustrative starting threshold for this lab
 6. Set alert suppression/throttling to avoid repeated notifications for the same ongoing pattern.
 7. Reassess the threshold after changes to identity systems, VPNs, or endpoint logging.
 
+## Companion analytic: password spraying
+See `../SPL_Queries/password_spray_detection.spl`. This illustrative search looks for one source address targeting at least five distinct accounts with at least ten failures in a five-minute bucket. These values are example thresholds only. Validate source-IP and target-account extraction, consider NAT/proxy effects, and tune against normal activity before enabling alerts.
+
 ## Suggested future enhancements
-- Add a separate password-spray analytic (one source targeting many distinct users).
+- Correlate failures with successful logons using account, host, source, and time.
 - Add privileged-account context and asset criticality.
 - Correlate failures with successful logons using account, host, source, and time.
 - Add allowlists only when they are justified, documented, and regularly reviewed.
