@@ -1,0 +1,5 @@
+index=main sourcetype="WinEventLog:Security" EventCode=4625
+| eval TargetUser=coalesce(Target_Account_Name, TargetUserName, user)
+| eval SourceIP=coalesce(Source_Network_Address, IpAddress, src)
+| table _time host TargetUser SourceIP Logon_Type Status Sub_Status Failure_Reason Authentication_Package
+| sort - _time
