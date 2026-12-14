@@ -24,6 +24,9 @@ A Windows Security Event Log monitoring home lab built with Splunk Enterprise. T
 - `SPL_Queries/` — reusable SPL searches for authentication monitoring.
 - `Incident_Report/` — a concise investigation report based on the observed lab event.
 - `Dashboard/` — dashboard design and recommended panels.
+- `Analyst_Runbook/` — a first-line authentication alert triage workflow.
+- `Detection_Engineering/` — detection logic, threshold rationale, and tuning guidance.
+- `Testing/` — a reproducible validation and portfolio-evidence checklist.
 - `Screenshots/` — add your original Splunk and Windows Event Viewer evidence here.
 
 ## Key investigation finding
@@ -33,6 +36,13 @@ When extracting Windows event fields, distinguish the subject account from the t
 
 ## Alert tuning note
 The initial alert configuration used a condition equivalent to “number of results > 0”. That is not, by itself, a validated brute-force threshold. A threshold-based example is provided in `SPL_Queries/brute_force_detection.spl`; tune and test it against your own data before enabling production notifications.
+
+## Analyst workflow
+1. Validate the alert and confirm the event ID, host, time range, and data source.
+2. Inspect raw event details and verify target-account and source-address extraction.
+3. Review failed and successful logons together; correlate account, host, source, and time.
+4. Use the triage runbook to document findings and assign a cautious disposition.
+5. Treat threshold matches as investigation leads, not proof of compromise.
 
 ## How to use
 1. Configure Splunk to ingest the Windows Security event log.
