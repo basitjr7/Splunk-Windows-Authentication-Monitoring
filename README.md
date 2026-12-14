@@ -27,7 +27,11 @@ A Windows Security Event Log monitoring home lab built with Splunk Enterprise. T
 - `Analyst_Runbook/` — a first-line authentication alert triage workflow.
 - `Detection_Engineering/` — detection logic, threshold rationale, and tuning guidance.
 - `Testing/` — a reproducible validation and portfolio-evidence checklist.
-- `Screenshots/` — add your original Splunk and Windows Event Viewer evidence here.
+- `Screenshots/` — original Splunk evidence screenshots, organized by filename.
+
+## Screenshot evidence
+
+The `Screenshots/` folder contains uploaded evidence from the lab, including the authentication event timeline, target/subject account field investigation, event-code counts, and saved alert configuration. These images document selected stages of the exercise; they do not imply that every recommended dashboard or detection has been fully implemented or production-validated.
 
 ## Key investigation finding
 A reviewed Event ID 4625 occurred on the local host and targeted the account `Abdul Basit Momand`. The event recorded source address `127.0.0.1`, logon type 2 (interactive), status `0xC000006D`, and sub-status `0xC000006A` (incorrect password). Nearby events included successful logons. This is consistent with a local failed password entry followed by successful authentication; the available evidence does **not** establish an external brute-force attack.
