@@ -21,7 +21,7 @@ A Windows Security Event Log monitoring home lab built with Splunk Enterprise. T
 - Relevant event IDs: 4624 and 4625
 
 ## Repository layout
-- `SPL_Queries/` — reusable SPL searches for authentication monitoring.
+- `SPL_Queries/` — reusable SPL searches for authentication monitoring, repeated-failure detection, and an illustrative password-spray analytic.
 - `Incident_Report/` — a concise investigation report based on the observed lab event.
 - `Dashboard/` — dashboard design and recommended panels.
 - `Analyst_Runbook/` — a first-line authentication alert triage workflow.
