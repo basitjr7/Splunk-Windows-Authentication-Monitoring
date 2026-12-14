@@ -1,0 +1,4 @@
+index=main sourcetype="WinEventLog:Security" (EventCode=4624 OR EventCode=4625)
+| eval Login_Status=if(EventCode=4624,"Successful","Failed")
+| stats count AS Event_Count by host EventCode Login_Status
+| sort host EventCode
